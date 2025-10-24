@@ -7,6 +7,10 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 public class Project {
@@ -24,6 +28,11 @@ public class Project {
 
     @Column(nullable = true)
     private String description;
+
+    @ManyToOne
+    @JoinColumn(name = "person_id")
+    @JsonProperty("personId")
+    private Person responsiblePerson;
 
 
 
@@ -79,6 +88,14 @@ public class Project {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public Person getResponsiblePerson() {
+		return responsiblePerson;
+	}
+
+	public void setResponsiblePerson(Person responsiblePerson) {
+		this.responsiblePerson = responsiblePerson;
 	}
 
     
